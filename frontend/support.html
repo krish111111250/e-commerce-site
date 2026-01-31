@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - EasyHome</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        .support-card {
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .support-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+        .support-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #007bff;
+        }
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .faq-header {
+            background-color: #f8f9fa;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-header:hover {
+            background-color: #e9ecef;
+        }
+        .faq-body {
+            padding: 15px 20px;
+            background-color: #fff;
+        }
+        .contact-form {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .contact-info {
+            background-color: #007bff;
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            height: 100%;
+        }
+        .contact-info-item {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+        }
+        .contact-info-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: rgba(255,255,255,0.8);
+        }
+        .hero-support {
+            background: linear-gradient(135deg, #0062E6, #33AEFF);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-support::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/pattern.svg');
+            opacity: 0.1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-home"></i> Homezy
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="catalog.html">Catalog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="support.html">Support</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="profile.html" class="btn btn-outline-light me-2" id="profile-btn">Profile</a>
+                    <a href="#" class="btn btn-light" id="logout-btn">Logout</a>
+                    <a href="login.html" class="btn btn-outline-light me-2" id="login-btn">Login</a>
+                    <a href="signup.html" class="btn btn-light" id="signup-btn">Sign Up</a>
+                </div>
+                
+                <script>
+                    // Check if user is logged in
+                    document.addEventListener('DOMContentLoaded', function() {
+                        const token = localStorage.getItem('token');
+                        const profileBtn = document.getElementById('profile-btn');
+                        const logoutBtn = document.getElementById('logout-btn');
+                        const loginBtn = document.getElementById('login-btn');
+                        const signupBtn = document.getElementById('signup-btn');
+                        
+                        if (token) {
+                            // User is logged in
+                            profileBtn.style.display = 'block';
+                            logoutBtn.style.display = 'block';
+                            loginBtn.style.display = 'none';
+                            signupBtn.style.display = 'none';
+                        } else {
+                            // User is not logged in
+                            profileBtn.style.display = 'none';
+                            logoutBtn.style.display = 'none';
+                            loginBtn.style.display = 'block';
+                            signupBtn.style.display = 'block';
+                        }
+                        
+                        // Logout functionality
+                        logoutBtn.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            localStorage.removeItem('token');
+                            localStorage.removeItem('user');
+                            alert('You have been logged out successfully');
+                            window.location.href = 'index.html';
+                        });
+                    });
+                </script>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-support">
+        <div class="container hero-content">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-4">How can we help you?</h1>
+                    <p class="lead mb-4">Our support team is here to assist you with any questions or concerns about our products and services.</p>
+                </div>
+                <div class="col-lg-4">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU_0C9mWaT3kJO9UNId1kzCodfgGJ9AqB4pwUkVPaSX4Z21TESn6WRE1QUgtYFmRNfqt0&usqp=CAU" alt="Support" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Options -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Support Options</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card support-card text-center h-100">
+                        <div class="card-body p-4">
+                            <div class="support-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <h4 class="card-title">Customer Service</h4>
+                            <p class="card-text">Our customer service team is available 24/7 to assist you with any questions or concerns.</p>
+                            <a href="#contact" class="btn btn-primary mt-3">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card support-card text-center h-100">
+                        <div class="card-body p-4">
+                            <div class="support-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <h4 class="card-title">Technical Support</h4>
+                            <p class="card-text">Need help with assembly or installation? Our technical team is ready to help.</p>
+                            <a href="#faq" class="btn btn-primary mt-3">View FAQs</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card support-card text-center h-100">
+                        <div class="card-body p-4">
+                            <div class="support-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h4 class="card-title">Returns & Exchanges</h4>
+                            <p class="card-text">Learn about our hassle-free return and exchange policy for all products.</p>
+                            <a href="#returns" class="btn btn-primary mt-3">Return Policy</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5 bg-white" id="faq">
+        <div class="container">
+            <h2 class="text-center mb-5">Frequently Asked Questions</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="faq-item">
+                        <div class="faq-header" onclick="toggleFAQ(this)">
+                            <span>How long does delivery take?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-body" style="display: none;">
+                            <p>Standard delivery typically takes 3-5 business days, depending on your location. Express delivery options are available at checkout for an additional fee, which can reduce delivery time to 1-2 business days.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-header" onclick="toggleFAQ(this)">
+                            <span>What is your return policy?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-body" style="display: none;">
+                            <p>We offer a 30-day return policy for most items. Products must be in their original condition and packaging. Custom-made or personalized items cannot be returned unless they are defective.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-header" onclick="toggleFAQ(this)">
+                            <span>Do you offer assembly services?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-body" style="display: none;">
+                            <p>Yes, we offer professional assembly services for an additional fee. You can select this option during checkout. Our trained technicians will assemble your furniture at your home at a scheduled time.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-header" onclick="toggleFAQ(this)">
+                            <span>How do I track my order?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-body" style="display: none;">
+                            <p>Once your order ships, you will receive a tracking number via email. You can also track your order by logging into your account and viewing your order history.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-header" onclick="toggleFAQ(this)">
+                            <span>Do you ship internationally?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-body" style="display: none;">
+                            <p>Currently, we only ship within the country. We are working on expanding our shipping options to international destinations in the near future.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Return Policy Section -->
+    <section class="py-5" id="returns">
+        <div class="container">
+            <h2 class="text-center mb-5">Return & Exchange Policy</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card p-4">
+                        <h5 class="mb-3">30-Day Return Policy</h5>
+                        <p>We want you to be completely satisfied with your purchase. If you're not happy with your order for any reason, you can return it within 30 days of delivery for a full refund or exchange.</p>
+                        
+                        <h5 class="mb-3 mt-4">Return Conditions</h5>
+                        <ul>
+                            <li>Items must be in their original condition and packaging</li>
+                            <li>Assembly instructions and all parts must be included</li>
+                            <li>Proof of purchase is required (order number or receipt)</li>
+                            <li>Custom or personalized items cannot be returned unless defective</li>
+                        </ul>
+                        
+                        <h5 class="mb-3 mt-4">How to Initiate a Return</h5>
+                        <ol>
+                            <li>Log in to your account and go to your order history</li>
+                            <li>Select the order containing the item you wish to return</li>
+                            <li>Click on "Return Item" and follow the instructions</li>
+                            <li>Print the return label and attach it to your package</li>
+                            <li>Drop off the package at the nearest shipping location</li>
+                        </ol>
+                        
+                        <div class="alert alert-info mt-4">
+                            <i class="fas fa-info-circle me-2"></i> For large items, please contact our customer service to arrange a pickup.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-5 bg-white" id="contact">
+        <div class="container">
+            <h2 class="text-center mb-5">Contact Us</h2>
+            <div class="row">
+                <div class="col-lg-7">
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label">Your Name</label>
+                                    <input type="text" class="form-control" id="name" placeholder="Enter your name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" class="form-control" id="subject" placeholder="Enter subject">
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="5" placeholder="Enter your message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="contact-info">
+                        <h4 class="mb-4">Get In Touch</h4>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h5>Our Location</h5>
+                                <p>sns Street road</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h5>Call Us</h5>
+                                <p>+1 (800) 123-4567</p>
+                                <p>Mon-Fri: 9am to 6pm</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h5>Email Us</h5>
+                                <p>support@easyhome.com</p>
+                                <p>sales@easyhome.com</p>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <h5>Follow Us</h5>
+                            <div class="d-flex mt-3">
+                                <a href="#" class="text-white me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                                <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                                <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                                <a href="#" class="text-white"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5>EasyHome</h5>
+                    <p class="text-muted">Making your house feel like home with quality furniture and exceptional service.</p>
+                </div>
+                <div class="col-md-2 mb-4 mb-md-0">
+                    <h5>Shop</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="catalog.html" class="text-muted">All Products</a></li>
+                        <li><a href="catalog.html" class="text-muted">Living Room</a></li>
+                        <li><a href="catalog.html" class="text-muted">Bedroom</a></li>
+                        <li><a href="catalog.html" class="text-muted">Kitchen</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-4 mb-md-0">
+                    <h5>Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#faq" class="text-muted">FAQs</a></li>
+                        <li><a href="#returns" class="text-muted">Returns</a></li>
+                        <li><a href="#contact" class="text-muted">Contact Us</a></li>
+                        <li><a href="#" class="text-muted">Shipping</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Newsletter</h5>
+                    <p class="text-muted">Subscribe to receive updates on new products and special promotions.</p>
+                    <form class="mt-3">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your email">
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 text-muted">&copy; 2023 EasyHome. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-muted me-3">Privacy Policy</a>
+                    <a href="#" class="text-muted me-3">Terms of Service</a>
+                    <a href="#" class="text-muted">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleFAQ(element) {
+            const body = element.nextElementSibling;
+            const icon = element.querySelector('i');
+            
+            if (body.style.display === 'none') {
+                body.style.display = 'block';
+                icon.classList.replace('fa-chevron-down', 'fa-chevron-up');
+            } else {
+                body.style.display = 'none';
+                icon.classList.replace('fa-chevron-up', 'fa-chevron-down');
+            }
+        }
+        
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! Our support team will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

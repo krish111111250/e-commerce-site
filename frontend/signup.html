@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - EasyHome</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        .signup-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+        }
+
+        .signup-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .signup-header img {
+            max-width: 150px;
+            margin-bottom: 15px;
+        }
+
+        .form-control {
+            height: 48px;
+            border-radius: 4px;
+        }
+
+        .btn-signup {
+            height: 48px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .divider:before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: #e0e0e0;
+        }
+
+        .divider span {
+            position: relative;
+            background-color: #fff;
+            padding: 0 15px;
+            color: #6c757d;
+        }
+
+        .social-signup .btn {
+            width: 100%;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            height: 48px;
+            font-weight: 600;
+        }
+
+        .signup-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-home"></i> EasyHome
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="catalog.html">Catalog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="support.html">Support</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Signup Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="signup-container">
+                <div class="signup-header">
+                    <h2><i class="fas fa-home text-primary"></i> EasyHome</h2>
+                    <p class="text-muted">Create a new account</p>
+                </div>
+                <form id="signup-form">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="first-name" class="form-label">First Name</label>
+                            <input type="text" class="form-control" id="first-name" placeholder="Enter first name"
+                                required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="last-name" class="form-label">Last Name</label>
+                            <input type="text" class="form-control" id="last-name" placeholder="Enter last name"
+                                required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email address</label>
+                        <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="phone" placeholder="Enter your phone number"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" placeholder="Create a password"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirm-password" class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" id="confirm-password"
+                            placeholder="Confirm your password" required>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="terms" required>
+                        <label class="form-check-label" for="terms">I agree to the <a href="#">Terms of Service</a> and
+                            <a href="#">Privacy Policy</a></label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 btn-signup">Create Account</button>
+                </form>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <div class="social-signup">
+                    <button class="btn btn-outline-danger">
+                        <i class="fab fa-google me-2"></i> Continue with Google
+                    </button>
+                    <button class="btn btn-outline-primary">
+                        <i class="fab fa-facebook-f me-2"></i> Continue with Facebook
+                    </button>
+                </div>
+
+                <div class="signup-footer">
+                    <p>Already have an account? <a href="login.html">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>EasyHome</h5>
+                    <p>Your one-stop solution for home appliance rentals.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white">Home</a></li>
+                        <li><a href="catalog.html" class="text-white">Catalog</a></li>
+                        <li><a href="support.html" class="text-white">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Us</h5>
+                    <address>
+                        <p><i class="fas fa-map-marker-alt me-2"></i> 123 Main Street, City, Country</p>
+                        <p><i class="fas fa-phone me-2"></i> +1 234 567 890</p>
+                        <p><i class="fas fa-envelope me-2"></i> info@easyhome.com</p>
+                    </address>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2023 EasyHome. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Create notification function
+        function showNotification(message,  type = 'success') {
+            constif = document.querySelector('.custom-notification');
+            if (existingNotif) existingNotif.remove();
+
+            const notification = document.createElement('div');
+            notification.className = `custom-notification alert alert-${type === 'success' ? 'success' : 'danger'}`;
+            notification.style.cssText = `
+                position: fixed; top: 20px; right: 20px; z-index: 9999;
+                min-width: 300px; p 20px; border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                animation: slideIn 0.3s ease-out;
+            `;
+            notification.inntrong>${type === 'success' ? '✓' : '✗'}</strong> ${message}`;
+
+            if (!document.querySelector('#notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                   @keyframes sideIn { from { transform: tranlateX(400px); opacity: 0; }to { transform: translateX(); opacity: 1; } }
+                   @keyframes slideOut { from                : translateX(0); opa                    transform: translate                        ; } }
+                `;
+                                         hild(style);
+            }
+
+            document.bod                        cati                     s                    {
+                notifi                .an                lideOut 0.3s eas                            setTimeout(() => notificati                    );
+            }, 3000);                        document.getElementById('signup-form').                    ('submit', func                           e.preventDe                          const firstName = document.getElementById('first-na                                           ame = document.getElementById('last-name').value;
+                      email = document.getElementById('emai                                   t phone = document                    'phone').value;
+            const password = docu                    yId('password').value;
+                         firmPassword = dentmentById('confirm-password').value;
+
+            // Check if passwords match
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match!', 'error');
+                return;
+            }
+
+            // Send signup request to backend
+            fetch('http://localhost:5001/api/auth/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    firstName,
+                    lastName,
+                    email,
+                    phone,
+                    password
+                })
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        return response.json().then(data => {
+                            throw new Error(data.msg || 'Registration failed');
+                        });
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    showNotification('Registration successful! Redirecting...', 'success');
+                    // Automatically log in
+                    localStorage.setItem('token', data.token);
+                    const user = {
+                        ...data.user,
+                        name: `${data.user.firstName} ${data.user.lastName}`
+                    };
+                    localStorage.setItem('user', JSON.stringify(user));
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                })
+                .catch(error => {
+                    showNotification(error.message || 'Registration failed. Please try again.', 'error');
+                    console.error('Error:', error);
+                });
+        });
+    </script>
+</body>
+
+</html>

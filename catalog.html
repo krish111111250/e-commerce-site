@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Catalog - EasyHome</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        .product-card {
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .product-img-container {
+            height: 200px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+            padding: 10px;
+        }
+        .product-img-container img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+        .product-title {
+            font-weight: 600;
+            margin-top: 15px;
+            height: 48px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #212529;
+        }
+        .product-original-price {
+            text-decoration: line-through;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        .product-discount {
+            color: #28a745;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .product-rating {
+            background-color: #388e3c;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+        .category-header {
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+        .category-description {
+            color: #6c757d;
+            margin-bottom: 0;
+        }
+        .view-all {
+            color: #007bff;
+            font-weight: 600;
+        }
+        .filters {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .filter-section {
+            margin-bottom: 20px;
+        }
+        .filter-label {
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .banner-container {
+            margin-bottom: 30px;
+        }
+        .banner {
+            height: 200px;
+            background-color: #007bff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background-image: linear-gradient(135deg, #007bff, #6610f2);
+            overflow: hidden;
+            position: relative;
+        }
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+        .banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/pattern.svg');
+            opacity: 0.1;
+        }
+        .banner h2 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .banner p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .category-tabs {
+            margin-bottom: 30px;
+        }
+        .category-tabs .nav-link {
+            font-weight: 600;
+            color: #495057;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 0;
+            border-bottom: 3px solid transparent;
+        }
+        .category-tabs .nav-link.active {
+            color: #007bff;
+            background-color: transparent;
+            border-bottom: 3px solid #007bff;
+        }
+        .btn-cart {
+            background-color: #ff9f00;
+            border-color: #ff9f00;
+        }
+        .btn-buy {
+            background-color: #fb641b;
+            border-color: #fb641b;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-home"></i> Homezy
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="catalog.html">Catalog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="support.html">Support</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="login.html" class="btn btn-outline-light me-2">Login</a>
+                    <a href="signup.html" class="btn btn-light">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner Section -->
+    <section class="py-4">
+        <div class="container">
+            <div class="banner-container">
+                <div class="banner">
+                    <div class="banner-content">
+                        <div class="row">
+                            <div class="col-md-7">
+                                <h2>Special Offers on Electronics!</h2>
+                                <p>Get up to 50% off on selected items. Limited time offer.</p>
+                                <a href="#" class="btn btn-light">Shop Now</a>
+                            </div>
+                            <div class="col-md-5 d-none d-md-block">
+                                <!-- Banner image would go here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Tabs -->
+    <section class="py-2">
+        <div class="container">
+            <ul class="nav nav-tabs category-tabs" id="categoryTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="new-tab" data-bs-toggle="tab" data-bs-target="#new" type="button" role="tab" aria-controls="new" aria-selected="true">New Devices</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="refurbished-tab" data-bs-toggle="tab" data-bs-target="#refurbished" type="button" role="tab" aria-controls="refurbished" aria-selected="false">Refurbished Devices</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="rental-tab" data-bs-toggle="tab" data-bs-target="#rental" type="button" role="tab" aria-controls="rental" aria-selected="false">Rental Devices</button>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Product Catalog -->
+    <section class="py-4">
+        <div class="container">
+            <div class="row">
+                <!-- Filters Sidebar -->
+                <div class="col-lg-3">
+                    <div class="filters">
+                        <h5 class="filter-title">Filters</h5>
+                        <div class="filter-section">
+                            <p class="filter-label">Price Range</p>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="price1">
+                                <label class="form-check-label" for="price1">
+                                    Under ₹10,000
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="price2">
+                                <label class="form-check-label" for="price2">
+                                    ₹10,000 - ₹20,000
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="price3">
+                                <label class="form-check-label" for="price3">
+                                    ₹20,000 - ₹30,000
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="price4">
+                                <label class="form-check-label" for="price4">
+                                    Above ₹30,000
+                                </label>
+                            </div>
+                        </div>
+                        <div class="filter-section">
+                            <p class="filter-label">Brand</p>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="brand1">
+                                <label class="form-check-label" for="brand1">
+                                    Samsung
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="brand2">
+                                <label class="form-check-label" for="brand2">
+                                    LG
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="brand3">
+                                <label class="form-check-label" for="brand3">
+                                    Sony
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="brand4">
+                                <label class="form-check-label" for="brand4">
+                                    Apple
+                                </label>
+                            </div>
+                        </div>
+                        <div class="filter-section">
+                            <p class="filter-label">Rating</p>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="rating1">
+                                <label class="form-check-label" for="rating1">
+                                    4★ & above
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="rating2">
+                                <label class="form-check-label" for="rating2">
+                                    3★ & above
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="rating3">
+                                <label class="form-check-label" for="rating3">
+                                    2★ & above
+                                </label>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-100">Apply Filters</button>
+                    </div>
+                </div>
+                
+                <!-- Product Listings -->
+                <div class="col-lg-9">
+                    <div class="tab-content" id="categoryTabsContent">
+                        <!-- New Devices Tab -->
+                        <div class="tab-pane fade show active" id="new" role="tabpanel" aria-labelledby="new-tab">
+                            <div class="category-header d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h4 class="category-title">New Devices</h4>
+                                    <p class="category-description">Brand new, sealed products with full warranty</p>
+                                </div>
+                                <a href="#" class="view-all">View All</a>
+                            </div>
+                            
+                            <div class="row">
+                                <!-- Product Card 1 -->
+                                <div class="col-md-4">
+                                    <div class="card product-card">
+                                        <div class="product-img-container">
+                                            <img src="data:image/jpeg;base64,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" alt="Study Desk">
+                                        </div>
+                                        <div class="card-body">
+                                            <h5 class="product-title">Modern Computer Desk with Storage Shelves</h5>
+                                            <div class="d-flex align-items-center mb-2">
+                                                <span class="product-rating me-2">4.3 ★</span>
+                                                <span class="text-muted">(1,234)</span>
+                                            </div>
+                                            <div class="mb-2">
+                                                <span class="product-price me-2">₹32,999</span>
+                                                <span class="product-original-price me-2">₹45,900</span>
+                                                <span class="product-discount">28% off</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Product Card 2 -->
+                                <div class="col-md-4">
+                                    <div class="card product-card">
+                                        <div class="product-img-container">
+                                            <img src="https://m.media-amazon.com/images/I/61sDyXAepuL._SL1500_.jpg" alt="iPhone 13">
+                                        </div>
+                                        <div class="card-body">
+                                            <h5 class="product-title">Apple iPhone 13 (128GB) - Midnight</h5>
+                                            <div class="d-flex align-items-center mb-2">
+                                                <span class="product-rating me-2">4.6 ★</span>
+                                                <span class="text-muted">(2,345)</span>
+                                            </div>
+                                            <div class="mb-2">
+                                                <span class="product-price me-2">₹59,999</span>
+                                                <span class="product-original-price me-2">₹69,900</span>
+                                                <span class="product-discount">14% off</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Product Card 3 -->
+                                <div class="col-md-4">
+                                    <div class="card product-card">
+                                        <div class="product-img-container">
+                                            <img src="data:image/jpeg;base64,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" alt="Ceiling Fan">
+                                        </div>
+                                        <div class="card-body">
+                                            <h5 class="product-title">Orient Electric Ceiling Fan with Remote Control</h5>
+                                            <div class="d-flex align-items-center mb-2">
+                                                <span class="product-rating me-2">4.2 ★</span>
+                                                <span class="text-muted">(987)</span>
+                                            </div>
+                                            <div class="mb-2">
+                                                <span class="product-price me-2">₹26,490</span>
+                                                <span class="product-original-price me-2">₹32,990</span>
+                                                <span class="product-discount">20% off</span>
+                                            </div>
+                                           
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Refurbished Devices Tab -->
+                        <div class="tab-pane fade" id="refurbished" role="tabpanel" aria-labelledby="refurbished-tab">
+                            <div class="category-header d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h4 class="category-title">Refurbished Devices</h4>
+                                    <p class="category-description">Quality checked and certified pre-owned products at great prices</p>
+                                </div>
+                                <a href="#" class="view-all">View All</a>
+                            </div>
+                            
+                            <div class="row">
+                                <!-- Product Card 1 -->
+                                <div class="col-md-4">
+                                    <div class="card product-card">
+                                        <div class="product-img-container">
+                                            <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/mbp-spacegray-select-202206?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1664497359481" alt="MacBook Pro">
+                                        </div>
+                                        <div class="card-body">
+                                            <h5 class="product-title">Apple MacBook Pro 13" (Refurbished) - 8GB RAM, 256GB SSD</h5>
+                                            <div class="d-flex align-items-center mb-2">
+                                                <span class="product-rating me-2">4.4 ★</span>
+                                                <span class="text-muted">(456)</span>
+                                            </div>
+                                            <div class="mb-2">
+                                                <span class="product-price me-2">₹64,999</span>
+                                                <span class="product-original-price me-2">₹94,900</span>
+                                                <span class="product-discount">32% off</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Product Card 2 -->
+                                <div class="col-md-4">
+                                    <div class="card product-card">
+                                        <div class="product-img-container">
+                                            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcT1RTulQ1D9nleHLzhAMb3or-BUNXVkeHW6ezCbMNCTiPnICzJgVhpvQjOTWisxrbRlzvSJVj6S-BiGwIJhvLnzbvVuSDBdm6DLQxtPrwwmVWa0Li3SFUI" alt="Office Chair">
+                                        </div>
+                                        <div class="card-body">
+                                            <h5 class="product-title">Ergonomic Office Chair with Lumbar Support</h5>
+                                            <div class="d-flex align-items-center mb-2">
+                                                <span class="product-rating me-2">4.7 ★</span>
+                                                <span class="text-muted">(678)</span>
+                                            </div>
+                                            <div class="mb-2">
+                                                <span class="product-price me-2">₹12,999</span>
+                                                <span class="product-original-price me-2">₹18,999</span>
+                                                <span class="product-discount">32% off</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Product Card 3 -->
+                                <div class="col-md-4">
+                                    <div class="card product-card">
+                                        <div class="product-img-container">
+                                            <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/ipad-pro-12-select-cell-spacegray-202104_FMT_WHH?wid=1000&hei=1000&fmt=jpeg&qlt=90&.v=1617126628000" alt="iPad Pro">
+                                        </div>
+                                        <div class="card-body">
+                                            <h5 class="product-title">Apple iPad Pro 11" (Refurbished) - 128GB, Wi-Fi</h5>
+                                            <div class="d-flex align-items-center mb-2">
+                                                <span class="product-rating me-2">4.5 ★</span>
+                                                <span class="text-muted">(567)</span>
+                                            </div>
+                                            <div class="mb-2">
+                                                <span class="product-price me-2">₹42,999</span>
+                                                <span class="product-original-price me-2">₹71,900</span>
+                                                <span class="product-discount">40% off</span>
+                                            </div>
+                                           
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Rental Devices Tab -->
+                        <div class="tab-pane fade" id="rental" role="tabpanel" aria-labelledby="rental-tab">
+                            <div class="category-header d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h4 class="category-title">Rental Devices</h4>
+                                    <p class="category-description">Rent premium devices with flexible monthly plans</p>
+                                </div>
+                                <a href="#" class="view-all">View All</a>
+                            </div>
+                            
+                            <div class="row">
+                                <!-- Product Card 1 -->
+                                <div class="col-md-4">
+                                    <div class="card product-card">
+                                        <div class="product-img-container">
+                                            <img src="https://m.media-amazon.com/images/I/61BGE6iu4AL._AC_SL1500_.jpg" alt="Washing Machine">
+                                        </div>
+                                        <div class="card-body">
+                                            <h5 class="product-title">Samsung 7kg Fully-Automatic Front Loading Washing Machine</h5>
+                                            <div class="d-flex align-items-center mb-2">
+                                                <span class="product-rating me-2">4.3 ★</span>
+                                                <span class="text-muted">(345)</span>
+                                            </div>
+                                            <div class="mb-2">
+                                                <span class="product-price me-2">₹799/month</span>
+                                                <span class="text-muted">Min 3 months</span>
+                                            </div>
+                                          
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Product Card 2 -->
+                                <div class="col-md-4">
+                                    <div class="card product-card">
+                                        <div class="product-img-container">
+                                            <img src="https://m.media-amazon.com/images/I/51sTXvsanQL._SL1500_.jpg" alt="Air Conditioner">
+                                        </div>
+                                        <div class="card-body">
+                                            <h5 class="product-title">LG 1.5 Ton 5 Star Inverter Split AC</h5>
+                                            <div class="d-flex align-items-center mb-2">
+                                                <span class="product-rating me-2">4.2 ★</span>
+                                                <span class="text-muted">(234)</span>
+                                            </div>
+                                            <div class="mb-2">
+                                                <span class="product-price me-2">₹1,499/month</span>
+                                                <span class="text-muted">Min 3 months</span>
+                                            </div>
+                                           
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Product Card 3 -->
+                                <div class="col-md-4">
+                                    <div class="card product-card">
+                                        <div class="product-img-container">
+                                            <img src="https://gmedia.playstation.com/is/image/SIEPDC/ps5-product-thumbnail-01-en-14sep21?$facebook$" alt="Gaming Console">
+                                        </div>
+                                        <div class="card-body">
+                                            <h5 class="product-title">Sony PlayStation 5 Gaming Console</h5>
+                                            <div class="d-flex align-items-center mb-2">
+                                                <span class="product-rating me-2">4.7 ★</span>
+                                                <span class="text-muted">(678)</span>
+                                            </div>
+                                            <div class="mb-2">
+                                                <span class="product-price me-2">₹2,499/month</span>
+                                                <span class="text-muted">Min 1 month</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>EasyHome</h5>
+                    <p>Your one-stop solution for home appliance rentals.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white">Home</a></li>
+                        <li><a href="catalog.html" class="text-white">Catalog</a></li>
+                        <li><a href="support.html" class="text-white">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Customer Service</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Contact Us</a></li>
+                        <li><a href="#" class="text-white">FAQs</a></li>
+                        <li><a href="#" class="text-white">Return Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact Us</h5>
+                    <address>
+                        <p><i class="fas fa-map-marker-alt me-2"></i> 123 Main Street, City, Country</p>
+                        <p><i class="fas fa-phone me-2"></i> +1 234 567 890</p>
+                        <p><i class="fas fa-envelope me-2"></i> info@easyhome.com</p>
+                    </address>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2023 EasyHome. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/catalog.js"></script>
+</body>
+</html>

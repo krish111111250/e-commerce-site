@@ -1,0 +1,28 @@
+{
+    "rewrites": [
+        {
+            "source": "/catalog",
+            "destination": "/catalog.html"
+        },
+        {
+            "source": "/login",
+            "destination": "/login.html"
+        },
+        {
+            "source": "/signup",
+            "destination": "/signup.html"
+        },
+        {
+            "source": "/profile",
+            "destination": "/profile.html"
+        },
+        {
+            "source": "/product-details",
+            "destination": "/product-details.html"
+        },
+        {
+            "source": "/support",
+            "destination": "/support.html"
+        }
+    ]
+}

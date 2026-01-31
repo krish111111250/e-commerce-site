@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Homezy</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-home"></i> Homezy
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation" title="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="catalog.html">Catalog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="support.html">Support</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="profile.html">My Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="logout-link">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card shadow mb-4">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-user-circle fa-5x text-primary"></i>
+                            </div>
+                            <h3 id="profile-name">Loading...</h3>
+                            <p id="profile-email" class="text-muted">Loading...</p>
+                            <p id="profile-member-since" class="text-muted small">Member since: Loading...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="card shadow">
+                        <div class="card-header bg-primary text-white">
+                            <h4 class="mb-0">My Profile Details</h4>
+                        </div>
+                        <div class="card-body">
+                            <form id="profile-form">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="name" disabled>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="email" disabled>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" placeholder="Add your phone number">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="address" class="form-label">Shipping Address</label>
+                                    <textarea class="form-control" id="address" rows="3" placeholder="Add your shipping address"></textarea>
+                                </div>
+                                
+                                <!-- ID Documents Section -->
+                                <h5 class="mt-4 mb-3">ID Documents</h5>
+                                
+                                <!-- PAN Card -->
+                                <div class="mb-3">
+                                    <label for="pan-number" class="form-label">PAN Card Number</label>
+                                    <div class="input-group mb-2">
+                                        <input type="text" class="form-control" id="pan-number" placeholder="Enter PAN card number">
+                                        <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                                    </div>
+                                    <div class="mt-2">
+                                        <label for="pan-image" class="form-label">Upload PAN Card Image</label>
+                                        <input class="form-control" type="file" id="pan-image" accept="image/*">
+                                        <div id="pan-preview" class="mt-2 d-none">
+                                            <img src="" alt="PAN Card Preview" class="img-thumbnail" style="max-height: 150px;">
+                                            <button type="button" class="btn btn-sm btn-danger mt-1" onclick="removeImage('pan')">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Aadhar Card -->
+                                <div class="mb-3">
+                                    <label for="aadhar-number" class="form-label">Aadhar Card Number</label>
+                                    <div class="input-group mb-2">
+                                        <input type="text" class="form-control" id="aadhar-number" placeholder="Enter Aadhar card number">
+                                        <span class="input-group-text"><i class="fas fa-fingerprint"></i></span>
+                                    </div>
+                                    <div class="mt-2">
+                                        <label for="aadhar-image" class="form-label">Upload Aadhar Card Image</label>
+                                        <input class="form-control" type="file" id="aadhar-image" accept="image/*">
+                                        <div id="aadhar-preview" class="mt-2 d-none">
+                                            <img src="" alt="Aadhar Card Preview" class="img-thumbnail" style="max-height: 150px;">
+                                            <button type="button" class="btn btn-sm btn-danger mt-1" onclick="removeImage('aadhar')">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Passport -->
+                                <div class="mb-3">
+                                    <label for="passport-number" class="form-label">Passport Number</label>
+                                    <div class="input-group mb-2">
+                                        <input type="text" class="form-control" id="passport-number" placeholder="Enter passport number">
+                                        <span class="input-group-text"><i class="fas fa-passport"></i></span>
+                                    </div>
+                                    <div class="mt-2">
+                                        <label for="passport-image" class="form-label">Upload Passport Image</label>
+                                        <input class="form-control" type="file" id="passport-image" accept="image/*">
+                                        <div id="passport-preview" class="mt-2 d-none">
+                                            <img src="" alt="Passport Preview" class="img-thumbnail" style="max-height: 150px;">
+                                            <button type="button" class="btn btn-sm btn-danger mt-1" onclick="removeImage('passport')">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Homezy</h5>
+                    <p>Making quality furniture and appliances accessible to everyone through flexible ownership options.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white">Home</a></li>
+                        <li><a href="catalog.html" class="text-white">Catalog</a></li>
+                        <li><a href="dashboard.html" class="text-white">Dashboard</a></li>
+                        <li><a href="support.html" class="text-white">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Us</h5>
+                    <address>
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Furniture Ave, Home City</p>
+                        <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                        <p><i class="fas fa-envelope"></i> support@easyhome.com</p>
+                    </address>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <p>&copy; 2023 EasyHome. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
